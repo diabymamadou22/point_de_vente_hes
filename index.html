@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
+    />
+    <meta name="format-detection" content="telephone=no" />
+    <title>FLASH-SHOP — Gestion de Boutique Électronique</title>
+    <meta
+      name="description"
+      content="Application de gestion de stock, produits et caisse pour boutique de matériels électroniques."
+    />
+    <meta property="og:title" content="FLASH-SHOP — Gestion de Boutique Électronique" />
+    <meta
+      property="og:description"
+      content="Application de gestion de stock, produits et caisse pour boutique de matériels électroniques."
+    />
+    <meta property="og:type" content="website" />
+    <meta name="theme-color" content="#0A3072" />
+    <meta name="color-scheme" content="light" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="apple-mobile-web-app-title" content="FLASH-SHOP" />
+    <script>
+      (function () {
+        try {
+          var raw = localStorage.getItem('flash_shop_db_v1');
+          var theme = 'clair';
+          if (raw) {
+            var parsed = JSON.parse(raw);
+            if (parsed && parsed.parametres && parsed.parametres.theme === 'sombre') {
+              theme = 'sombre';
+            }
+          }
+          var estSombre = theme === 'sombre';
+          var root = document.documentElement;
+          root.classList.toggle('dark', estSombre);
+          root.style.colorScheme = estSombre ? 'dark' : 'light';
+          var metaScheme = document.querySelector('meta[name="color-scheme"]');
+          if (metaScheme) metaScheme.setAttribute('content', estSombre ? 'dark' : 'light');
+          var metaTheme = document.querySelector('meta[name="theme-color"]');
+          if (metaTheme) metaTheme.setAttribute('content', estSombre ? '#0f172a' : '#0A3072');
+        } catch (e) {}
+      })();
+    </script>
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <link rel="apple-touch-startup-image" href="/pwa-512x512.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body class="bg-slate-50 text-slate-900 antialiased dark:bg-slate-950 dark:text-slate-100">
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
